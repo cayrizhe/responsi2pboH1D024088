@@ -1,0 +1,30 @@
+﻿SOAL PENGAYAAN (Refleksi Polimorfisme)
+Jawablah pertanyaan berikut:
+1. Apa yang dimaksud dengan polimorfisme dalam OOP? Jelaskan bagaimana metode override bekerja.
+2. Mengapa array bertipe DefaultMesin dapat menyimpan objek MesinMotor dan MesinTraktor?
+3. Apa perbedaan override dan overload?
+4. Apa keuntungan menggunakan polimorfisme dalam sistem inventaris seperti contoh di atas?
+5. Bagaimana cara kerja dynamic dispatch pada Java saat memanggil method override?
+
+Jawaban:
+Apa yang dimaksud dengan polimorfisme? Polimorfisme (dari bahasa Yunani: "banyak bentuk") adalah kemampuan sebuah objek untuk diperlakukan sebagai bentuk umum (parent class), namun tetap berperilaku sesuai bentuk aslinya (subclass).
+
+Cara kerja override: Saat method dipanggil dari variabel bertipe Parent, Java akan mengecek secara otomatis apakah objek aslinya (Child) memiliki method tersebut yang di-override. Jika ada, versi Child yang akan dijalankan.
+
+Mengapa array defaultMesin bisa menyimpan mesinMotor dan mesinTraktor? Karena adanya konsep Inheritance (pewarisan) yang menciptakan hubungan "Is-A" (Adalah sebuah). mesinMotor adalah sebuah defaultMesin. Oleh karena itu, variabel atau array bertipe Parent (defaultMesin) sah untuk menampung referensi ke objek Child (mesinMotor, mesinTraktor).
+
+Perbedaan Override dan Overload:
+
+Override: Menulis ulang method milik parent di class child dengan nama, tipe return, dan parameter yang sama persis. Tujuannya untuk mengubah perilaku method tersebut. (Terjadi saat Runtime).
+
+Overload: Membuat beberapa method dengan nama yang sama dalam satu class, tetapi dengan parameter berbeda (jumlah atau tipe data). (Terjadi saat Compile time).
+
+Keuntungan Polimorfisme dalam sistem inventaris:
+
+Fleksibilitas: Kita bisa memproses semua jenis mesin dalam satu loop tunggal tanpa harus membuat loop terpisah untuk Motor, Traktor, dll.
+
+Scalability: Jika nanti ada jenis mesin baru (misal: mesinPesawat), kita cukup buat class baru dan logika di analisisMesin (seperti pencarian performa tertinggi) tidak perlu diubah sama sekali.
+
+Kode lebih bersih: Mengurangi penggunaan if-else yang berlebihan.
+
+Cara kerja dynamic dispatch: Dynamic dispatch adalah mekanisme di mana Java menentukan method mana yang harus dipanggil pada saat program berjalan (runtime). Meskipun variabel referensinya bertipe defaultMesin, jika objek aslinya di memori adalah mesinTraktorListrik, maka JVM akan melihat tabel method virtual (vtable) dari objek tersebut dan mengeksekusi method nilaiPerforma() milik mesinTraktorListrik, bukan milik defaultMesin.

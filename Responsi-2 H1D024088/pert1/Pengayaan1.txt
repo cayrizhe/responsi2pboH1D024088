@@ -1,0 +1,39 @@
+Pertanyaan Refleksi
+Setelah menyelesaikan kode, jawab pertanyaan berikut:
+
+Jelaskan perbedaan antara fungsi (function) dan prosedur (procedure) dalam pemrograman berorientasi objek.
+Mengapa penting menggunakan konstanta (final variables) dalam suatu kelas? Apa keuntungannya?
+Apa yang terjadi jika kita mencoba mengubah nilai suatu konstanta setelah objek dibuat? Berikan contoh.
+Bagaimana cara mendefinisikan konstanta dalam bahasa Java?
+
+Jawaban
+
+Perbedaan antara fungsi (function) dan prosedur (procedure):
+
+Fungsi (Function): Adalah method yang mengembalikan suatu nilai (memiliki return value). Dalam deklarasinya, fungsi memiliki tipe data kembalian (seperti int, double, String, dll) selain void. Contoh dalam kode di atas adalah hitungBMI() yang mengembalikan double.
+
+Prosedur (Procedure): Adalah method yang melakukan serangkaian aksi tetapi tidak mengembalikan nilai apa pun ke pemanggilnya. Dalam Java, prosedur dideklarasikan dengan kata kunci void. Contoh dalam kode di atas adalah tampilInfo().
+
+Pentingnya menggunakan konstanta (final variables):
+
+Keamanan Data: Mencegah perubahan nilai secara tidak sengaja oleh bagian kode lain yang dapat merusak logika program.
+
+Konsistensi: Menjamin bahwa nilai tersebut akan selalu sama di seluruh siklus hidup objek/program.
+
+Keterbacaan: Menggunakan nama variabel (seperti faktorAktivitas) lebih mudah dipahami daripada menulis angka "magic number" (seperti 1.2) berulang-ulang di dalam kode.
+
+Jika mencoba mengubah nilai konstanta:
+
+Jika kita mencoba mengubah nilai variabel yang sudah dideklarasikan sebagai final setelah inisialisasi, program akan gagal dikompilasi (Compile-time error).
+
+Contoh: Jika pada baris kode kita menulis p.faktorAktivitas = 1.5;, compiler akan mengeluarkan pesan error: error: cannot assign a value to final variable faktorAktivitas.
+
+Cara mendefinisikan konstanta dalam Java:
+
+Menggunakan kata kunci final sebelum tipe data.
+
+Konvensi penamaan konstanta biasanya menggunakan huruf kapital (meski dalam soal ini menggunakan camelCase sesuai instruksi).
+
+Contoh sintaks: final tipeData NAMA_VARIABEL = nilai;
+
+Contoh pada kode: final double faktorAktivitas = 1.2;

@@ -1,0 +1,27 @@
+Pertanyaan Refleksi
+Setelah menyelesaikan kode, jawab pertanyaan berikut:
+
+1. Apa perbedaan antara interface dengan class biasa?
+2. Mengapa interface tidak memiliki implementasi method di dalamnya?
+3. Apa tujuan penggunaan keyword "implements" pada sebuah class?
+4. Apakah sebuah class dapat mengimplementasikan lebih dari satu interface? Jelaskan dan berikan contoh sederhana.
+5. Jika sebuah class mengimplementasikan interface, apa yang terjadi jika class tersebut tidak mengimplementasikan semua method dari interface tersebut?
+
+Jawaban:
+Perbedaan antara interface dengan class biasa:
+
+Class Biasa: Berisi definisi lengkap dari atribut dan method (ada implementasi/body method). Class biasa menggambarkan "objek itu apa".
+
+Interface: Hanya berisi deklarasi method (abstract method) dan konstanta, tanpa implementasi detail (kecuali default method di Java 8+). Interface menggambarkan "apa yang bisa dilakukan objek" (kontrak perilaku). Interface tidak bisa diinstansiasi secara langsung.
+
+Mengapa interface tidak memiliki implementasi method di dalamnya? Karena tujuan utama interface adalah sebagai blueprint (cetak biru) murni atau kontrak desain. Interface memisahkan definisi "apa yang harus dilakukan" dari "bagaimana cara melakukannya". Hal ini memberikan fleksibilitas agar class yang berbeda-beda bisa mengimplementasikan method tersebut dengan cara mereka sendiri yang unik.
+
+Apa tujuan penggunaan keyword "implements"? Keyword implements digunakan oleh sebuah class untuk menyatakan bahwa class tersebut berjanji/sanggup untuk memenuhi kontrak yang ada di interface. Artinya, class tersebut wajib menuliskan kode program (implementasi) untuk semua method abstrak yang didefinisikan dalam interface tersebut.
+
+Apakah sebuah class dapat mengimplementasikan lebih dari satu interface? Ya, bisa. Ini adalah salah satu keunggulan interface dibandingkan inheritance class biasa (yang hanya bisa single inheritance).
+
+Contoh: Sebuah class Smartphone bisa mengimplementasikan interface Kamera (untuk memotret) dan interface PemutarMusik (untuk memutar lagu) sekaligus.
+
+Code: public class Smartphone implements Kamera, PemutarMusik { ... }
+
+Jika class tidak mengimplementasikan semua method dari interface: Jika sebuah class mengimplementasikan interface tetapi tidak menyediakan codingan untuk semua method yang ada di interface tersebut, maka class tersebut harus dideklarasikan sebagai abstract class. Class tersebut tidak akan bisa dibuat objeknya (instansiasi) sampai ada subclass turunan yang melengkapi method-method yang belum diimplementasikan tersebut.

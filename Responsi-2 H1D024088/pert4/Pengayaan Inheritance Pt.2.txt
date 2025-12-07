@@ -1,0 +1,30 @@
+[PERTANYAAN PENGAYAAN]
+
+1. Mengapa constructor di class Member wajib memanggil constructor Customer menggunakan super(...)?
+
+2. Apa tujuan memanggil super.tampilkanInfo() saat melakukan overriding method di subclass?
+
+3. Berikan contoh kondisi di mana pemanggilan super.method() sangat penting dalam pewarisan.
+
+4. Bagaimana keyword super membantu membedakan atribut yang memiliki nama sama antara parent dan child?
+
+5. Mengapa pendekatan inheritance lebih efisien dibanding menyalin ulang seluruh atribut dan method ke dalam class Member?
+
+Jawaban:
+Mengapa constructor di class Member wajib memanggil super(...)? Karena class Customer (parent) tidak memiliki default constructor (constructor tanpa parameter). Class parent mendefinisikan constructor yang mewajibkan input nama, id, dan totalBelanja. Saat objek Member dibuat, bagian dari objek tersebut yang merupakan Customer harus diinisialisasi terlebih dahulu. Jika super(...) tidak dipanggil, Java akan bingung bagaimana mengisi data dasar tersebut.
+
+Apa tujuan memanggil super.tampilkanInfo() saat overriding? Tujuannya adalah Code Reusability (penggunaan ulang kode). Kita tidak perlu menulis ulang kode untuk mencetak Nama, ID, dan Total Belanja yang sudah ada di parent class. Kita cukup meminjam fungsionalitas yang sudah ada, lalu hanya menambahkan kode untuk mencetak informasi baru (Poin dan Level).
+
+Contoh kondisi penting penggunaan super.method(): Contoh paling umum adalah dalam metode paintComponent(Graphics g) pada pemrograman GUI Java (Swing). Saat kita ingin menggambar komponen kustom, kita harus memanggil super.paintComponent(g) terlebih dahulu untuk memastikan background dibersihkan dan digambar dengan benar sebelum kita menggambar bentuk tambahan kita sendiri. Jika tidak, tampilan akan berantakan.
+
+Bagaimana super membantu membedakan atribut bernama sama? Jika parent class memiliki variabel int x dan child class juga mendeklarasikan variabel int x (variable hiding), maka di dalam child class:
+
+this.x merujuk pada variabel milik child class.
+
+super.x merujuk pada variabel milik parent class.
+
+Mengapa inheritance lebih efisien dibanding copy-paste?
+
+Perawatan Mudah (Maintainability): Jika ada perubahan logika pada perhitungan atau tampilan data dasar Customer, kita hanya perlu mengubah satu file (Customer.java). Perubahan itu otomatis berlaku untuk Member. Jika menggunakan copy-paste, kita harus mengedit kedua file secara manual, yang memakan waktu dan rentan error.
+
+Polimorfisme: Inheritance memungkinkan kita memperlakukan objek Member sebagai Customer, yang berguna saat menyimpan banyak data dalam satu Array atau List.

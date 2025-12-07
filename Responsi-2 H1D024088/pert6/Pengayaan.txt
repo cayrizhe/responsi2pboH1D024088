@@ -1,0 +1,23 @@
+Pertanyaan Refleksi
+Setelah menyelesaikan kode, jawab pertanyaan berikut:
+
+1. Apa itu abstract class dan Kenapa kita membutuhkan Abstarct class?
+2. Apa perbedaan utama antara abstract class dan class biasa dalam pemrograman berorientasi objek? 
+3. Mengapa subclass wajib mengimplementasikan semua abstract method dari parent class?
+4. Mengapa abstract method tidak boleh memiliki isi implementasi di dalam abstract class?
+5. Bagaimana abstract class dapat mendukung konsep polimorfisme, dan mengapa objek yang direferensikan melalui tipe abstract class tetap dapat menjalankan perilaku berbeda pada masing-masing subclass?
+
+jawaban:
+Apa itu abstract class dan Kenapa kita membutuhkannya? Abstract class adalah kelas yang tidak dapat diinstansiasi (tidak bisa dibuat objeknya secara langsung) dan berfungsi sebagai kerangka dasar (template) bagi kelas-kelas turunannya. Kita membutuhkannya untuk mendefinisikan karakteristik umum yang dimiliki oleh sekelompok objek, namun memaksa subclass untuk mendefinisikan detail implementasinya sendiri. Ini menjamin konsistensi struktur kode.
+
+Apa perbedaan utama antara abstract class dan class biasa?
+
+Instansiasi: Class biasa dapat dibuat objeknya menggunakan new, sedangkan abstract class tidak bisa.
+
+Abstract Method: Class biasa tidak boleh memiliki abstract method. Abstract class boleh memiliki abstract method (method tanpa body) maupun method konkrit (method dengan body).
+
+Mengapa subclass wajib mengimplementasikan semua abstract method dari parent? Karena abstract method adalah sebuah "kontrak" atau janji yang belum terpenuhi di parent class. Jika subclass ingin menjadi kelas konkrit (class yang bisa dibuat objeknya), ia harus melengkapi kontrak tersebut dengan memberikan isi/body pada method tersebut. Jika tidak, subclass tersebut harus dideklarasikan sebagai abstract class juga.
+
+Mengapa abstract method tidak boleh memiliki isi implementasi? Karena tujuan dari abstract method adalah hanya untuk mendefinisikan "apa" yang harus dilakukan, bukan "bagaimana" cara melakukannya. "Bagaimana" cara melakukannya diserahkan sepenuhnya kepada subclass karena setiap subclass mungkin memiliki cara yang berbeda-beda (misal: cara jelajah pesawat tempur beda dengan kapal eksplorasi).
+
+Bagaimana abstract class mendukung polimorfisme? Abstract class memungkinkan kita menggunakan variabel bertipe parent (Abstract Class) untuk menyimpan referensi ke objek subclass apa pun (Pesawat atau Kapal). Contoh: KendaraanGalaksi k = new PesawatTempur(...); Meskipun tipe datanya KendaraanGalaksi, saat kita memanggil method k.jelajah(), Java akan secara otomatis menjalankan method jelajah() milik PesawatTempur. Ini memungkinkan kita memperlakukan berbagai jenis objek berbeda dengan cara yang seragam namun tetap menghasilkan perilaku yang unik (polimorfis).

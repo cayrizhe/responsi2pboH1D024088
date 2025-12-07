@@ -1,0 +1,32 @@
+Setelah anda menyelesaikan kode, tolong jawab pertanyaan dibawah ini ya =
+
+
+1. Apa tujuan utama adanya interface dalam pemrograman berorientasi objek, dan bagaimana interface membantu menciptakan kontrak perilaku?
+2. Mengapa interface dapat memiliki banyak implementasi, dan apa makna konseptual dari kemampuan tersebut dalam desain sistem?
+3. Apa perbedaan mendasar antara extends dan implements dalam konteks interface, jika dilihat secara konsep tanpa melihat contoh kode?
+4. Apa alasan diperkenalkannya default method dalam interface, dan bagaimana fitur ini memengaruhi keberlangsungan (compatibility) suatu sistem yang sudah berjalan?
+5. Bagaimana konsep multiple interface memperluas fleksibilitas desain tanpa menimbulkan masalah kompleksitas yang biasa muncul pada multiple inheritance?
+
+jawaban
+
+1. Tujuan Utama Interface & Kontrak Perilaku Tujuan utama interface adalah standarisasi. Interface bertindak sebagai "kontrak" atau janji yang memaksa class implementernya untuk menyediakan fitur (method) tertentu. Ini menjamin bahwa objek apa pun yang mengimplementasikan interface tersebut pasti memiliki perilaku (behavior) yang sudah ditentukan, terlepas dari bagaimana cara kerjanya di dalam.
+
+2. Makna Banyak Implementasi (Polimorfisme) Interface dapat memiliki banyak implementasi agar sistem menjadi fleksibel (loose coupling).
+
+Makna Konseptual: Kita memisahkan "apa yang dilakukan" (interface) dari "bagaimana melakukannya" (class). Contoh: Interface RemoteControl bisa diimplementasikan oleh TV, AC, atau KipasAngin. Tombol "Power" sama-sama menyalakan alat, tapi cara mesin bekerja di dalamnya berbeda.
+
+3. Perbedaan extends vs implements (Konsep)
+
+Extends (Inheritance): Hubungan "Adalah" (Is-A). Ini mewarisi sifat genetik (atribut dan method) dari induknya. Contoh: Singa extends Hewan. (Singa adalah Hewan).
+
+Implements (Realization): Hubungan "Bisa Melakukan" (Can-Do). Ini adalah pemenuhan kemampuan/fitur. Contoh: Singa implements Pemburu. (Singa bisa melakukan perburuan).
+
+4. Alasan Adanya Default Method Fitur ini diperkenalkan di Java 8 untuk menjaga Backward Compatibility (Kompatibilitas Mundur).
+
+Alasannya: Jika kita menambahkan method baru di Interface lama, semua class yang sudah terlanjur mengimplementasikan interface tersebut akan error (rusak) karena belum meng-override method baru itu.
+
+Solusi: Dengan default method, kita bisa menambah fitur baru di interface tanpa merusak kode program lama yang sudah berjalan.
+
+5. Multiple Interface vs Multiple Inheritance Java tidak mendukung Multiple Inheritance (satu anak punya dua bapak) pada Class untuk menghindari Diamond Problem (kebingungan jika kedua bapak punya variabel/method yang sama persis).
+
+Solusi Interface: Java mengizinkan Multiple Interface karena Interface (sebelum Java 8) tidak punya body method dan tidak menyimpan state (variabel instance). Jadi, jika sebuah class mengimplementasikan 5 interface sekaligus, tidak akan ada konflik data, memberikan fleksibilitas desain tanpa kompleksitas pewarisan state.
